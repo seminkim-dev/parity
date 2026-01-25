@@ -1,0 +1,290 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                         PAYFAIR VISUAL PARSER                              ║
+║                            QUICK REFERENCE                                 ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+WHAT YOU'LL SEE (When parser runs)
+────────────────────────────────────────────────────────────────────────────
+
+1️⃣  SCANNER LINE
+    • Blue glowing horizontal line
+    • Sweeps down page from top to bottom
+    • Duration: 3 seconds
+    • Shows parsing is happening
+
+2️⃣  PULSING CURSOR (For each found field)
+    • Blue circle with glowing effect
+    • Appears WHERE the data is on the page
+    • Pulses continuously
+    • Creates expanding ripple effect
+
+3️⃣  TOAST NOTIFICATIONS (Feedback)
+    • "✓ Found: Job Title"
+    • "✓ Found: Location"
+    • Slides in from right side
+    • Auto-dismisses after 2.5 seconds
+
+4️⃣  YELLOW HIGHLIGHTS (Permanent markers)
+    • Semi-transparent yellow background
+    • Dark label: "Job Title", "Location", etc.
+    • STAYS visible after animation
+    • Mark what was extracted
+
+5️⃣  CONFIDENCE SCORE (In popup)
+    • ✅ 85% - High Confidence (GREEN)
+    • ⚠️  60% - Moderate Confidence (YELLOW)
+    • ❌ 30% - Low Confidence (RED)
+
+6️⃣  DEBUG PANEL (Click "Debug" in popup)
+    • See all extracted data
+    • Missing fields in RED
+    • Color-coded display
+
+════════════════════════════════════════════════════════════════════════════
+
+HOW TO USE
+────────────────────────────────────────────────────────────────────────────
+
+STEP 1: Reload extension
+        • Go to chrome://extensions
+        • Find PayFair extension
+        • Click reload (↻) button
+
+STEP 2: Go to job posting page
+        • LinkedIn: https://linkedin.com/jobs/view/[id]
+        • Handshake: app.joinhandshake.com (search for job)
+
+STEP 3: Watch the animation
+        • Scanner line sweeps down
+        • Blue cursors pulse at found fields
+        • Toasts slide in from right
+        • Yellow highlights appear
+
+STEP 4: Click the badge
+        • "💰 Analyze with PayFair" appears
+        • Click it or use extension icon
+        • Popup opens with results
+
+STEP 5: Check debug panel (if needed)
+        • Click "Debug" link
+        • See exactly what was extracted
+        • Check which fields are missing
+
+════════════════════════════════════════════════════════════════════════════
+
+CONFIDENCE SCORE EXPLAINED
+────────────────────────────────────────────────────────────────────────────
+
+How it's calculated:
+
+    job_title      20 points  (required)
+    female_salary  25 points  (required)
+    male_salary    25 points  (required)
+    location       10 points  (required)
+    gap_percent    20 points  (calculated from salaries)
+    ────────────────────────────
+    Total:        100 points
+
+Result:
+    100% = All fields found            ✅ HIGH CONFIDENCE
+    80-99% = 4 out of 5 fields         ✅ HIGH CONFIDENCE
+    60-79% = 3 out of 5 fields         ⚠️  MODERATE CONFIDENCE
+    Below 60% = Less than 3 fields     ❌ LOW CONFIDENCE
+
+════════════════════════════════════════════════════════════════════════════
+
+WHAT IF SOMETHING GOES WRONG?
+────────────────────────────────────────────────────────────────────────────
+
+No animation appears
+  ❌ Problem: Not on a job posting page
+  ✓ Fix: Navigate to a job posting page
+
+Debug panel says "No data detected"
+  ❌ Problem: CSS selectors don't match page structure
+  ✓ Fix: Page HTML changed, need to update selectors
+
+Confidence is 0%
+  ❌ Problem: No required fields found
+  ✓ Fix: Check if data is visible on the page
+  ✓ Fix: Data might be missing from the job posting
+
+Popup shows "API error 404"
+  ❌ Problem: Backend isn't running
+  ✓ Fix: Make sure Flask backend is on http://localhost:5001
+  ✓ Command: curl http://localhost:5001/api/health
+
+Debug panel shows null values in red
+  ❌ Problem: Those fields weren't found on the page
+  ✓ This is normal! Shows data quality
+  ✓ Popup hides missing fields (doesn't crash)
+
+════════════════════════════════════════════════════════════════════════════
+
+KEY FEATURES
+────────────────────────────────────────────────────────────────────────────
+
+✅ Visual feedback
+   You can SEE where data is being extracted from
+
+✅ No crashes
+   Missing data = hides field, doesn't crash
+
+✅ Partial data support
+   Works with whatever information is available
+
+✅ Confidence scoring
+   Shows you how complete the data is (0-100%)
+
+✅ Debug mode
+   Inspect exactly what was extracted
+
+✅ Color-coded
+   High/Moderate/Low confidence with emoji
+
+════════════════════════════════════════════════════════════════════════════
+
+FILES MODIFIED
+────────────────────────────────────────────────────────────────────────────
+
+Content Scripts (animations + extraction):
+  • /extension/content/linkedin.js    (+150 lines)
+  • /extension/content/handshake.js   (+150 lines)
+
+Popup UI (debug panel + styling):
+  • /extension/popup/popup.html       (+7 lines)
+  • /extension/popup/popup.css        (+50 lines)
+  • /extension/popup/popup.js         (+60 lines)
+
+Documentation (guides + technical):
+  • VISUAL_PARSER_FEATURES.md
+  • VISUAL_PARSER_CHANGES.md
+  • PARSER_VISUAL_GUIDE.txt
+  • NEXT_STEPS.md
+  • IMPLEMENTATION_SUMMARY.txt
+  • QUICK_REFERENCE.txt (this file)
+
+════════════════════════════════════════════════════════════════════════════
+
+ANIMATION TIMING
+────────────────────────────────────────────────────────────────────────────
+
+t=0ms       Page loads
+t=100ms     Scanner animation starts
+t=200ms     Job title animation starts
+t=500ms     Location animation starts
+t=800ms     Salary animation starts
+t=1100ms    Experience animation starts
+t=3000ms    All animations complete
+t=3600ms    Last notification fades out
+
+Highlights remain permanently visible!
+
+════════════════════════════════════════════════════════════════════════════
+
+TESTING CHECKLIST (Quick)
+────────────────────────────────────────────────────────────────────────────
+
+□ Extension reloads without errors
+□ See scanner line sweep
+□ See pulsing cursors at fields
+□ See toast notifications
+□ See yellow highlights
+□ Confidence score displays
+□ Debug panel shows data
+□ No crash on missing fields
+□ All colors correct (green/yellow/red)
+
+════════════════════════════════════════════════════════════════════════════
+
+ANIMATIONS EXPLAINED (Technical)
+────────────────────────────────────────────────────────────────────────────
+
+Scanner Line:
+  • CSS animation: scanDown (3s ease-out)
+  • Linear gradient blue (#667eea)
+  • Glowing shadow effect
+  • Sweeps full viewport height
+
+Pulsing Cursor:
+  • CSS animation: pulse (1s infinite)
+  • Box-shadow glows and dims
+  • Always centered on found element
+  • Fixed position, doesn't scroll
+
+Expanding Ripple:
+  • CSS animation: expandPulse (0.8s ease-out)
+  • Grows from 24px to 60px
+  • Fades to transparent
+  • Psychological feedback effect
+
+Toast Notification:
+  • CSS animation: slideInRight (0.4s ease-out)
+  • Positioned right: 20px
+  • Stacks vertically with offset
+  • Fades after 2.5s (setTimeout)
+
+Yellow Highlight:
+  • Static CSS with rgba background
+  • Outline border (2px solid)
+  • ::after pseudo-element shows label
+  • Permanent until page reload
+
+════════════════════════════════════════════════════════════════════════════
+
+API ENDPOINTS CALLED
+────────────────────────────────────────────────────────────────────────────
+
+/api/health
+  GET request to check backend status
+  Returns: { status: "healthy", ... }
+
+/api/payfair
+  POST with extracted job data
+  Input: { job_title, location, salary, ... }
+  Returns: { female_salary, male_salary, gap_percent, ... }
+
+/api/wolfram/extract
+  POST to extract NLP phrases
+  Input: { input: "job description text" }
+  Returns: { phrases: [...] }
+
+/api/wolfram/tips
+  POST to get negotiation tips
+  Input: { salary_gap: 30000, ... }
+  Returns: { tips: [...] }
+
+════════════════════════════════════════════════════════════════════════════
+
+CONSOLE LOGS TO WATCH FOR
+────────────────────────────────────────────────────────────────────────────
+
+Good signs:
+  "PayFair: LinkedIn content script loaded"
+  "PayFair: Detected job data: { job_title: ... }"
+  "PayFair: Analysis returned: { success: true }"
+
+Bad signs:
+  "PayFair: Error extracting LinkedIn data: ..."
+  "PayFair: unable to read wolframExtractUrl from storage"
+  "Uncaught TypeError: Cannot read property..."
+
+How to check:
+  1. Right-click page → Inspect
+  2. Click "Console" tab
+  3. Look for "PayFair:" messages
+
+════════════════════════════════════════════════════════════════════════════
+
+NEXT STEP
+────────────────────────────────────────────────────────────────────────────
+
+1. Reload extension at chrome://extensions
+2. Go to a LinkedIn or Handshake job posting
+3. Watch the animation!
+4. Click "Debug" to inspect extracted data
+5. Check browser console for logs
+
+See NEXT_STEPS.md for full testing instructions.
+
+════════════════════════════════════════════════════════════════════════════

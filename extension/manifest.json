@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "PayFair - Gender Pay Gap Analyzer",
+  "version": "1.0.0",
+  "description": "Real-time salary equity analysis for job postings",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "contextMenus",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "https://*.handshake.com/*",
+    "https://www.glassdoor.com/*",
+    "http://localhost:5001/*",
+    "https://www.wolframcloud.com/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/*"],
+      "js": ["content/linkedin.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.handshake.com/*"],
+      "js": ["content/handshake.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html"
+  }
+}

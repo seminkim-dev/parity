@@ -1,0 +1,179 @@
+╔═════════════════════════════════════════════════════════════════════════════╗
+║                     PAYFAIR VISUAL PARSER - WHAT YOU'LL SEE                  ║
+╚═════════════════════════════════════════════════════════════════════════════╝
+
+STEP 1: ANIMATED SCANNER
+═══════════════════════════════════════════════════════════════════════════════
+
+When you visit a LinkedIn or Handshake job posting and PayFair detects it:
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  ═══════════════════════════════════════════════════════════════════════   │ ← Glowing scan line
+│  [Job posting content starts here...]                                      │    moves down page
+│                                                                             │
+│  ═══════════════════════════════════════════════════════════════════════   │
+│                                                                             │
+│                    (Animation sweeps down in 3 seconds)                     │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+
+
+STEP 2: PULSING CURSOR + NOTIFICATION
+═══════════════════════════════════════════════════════════════════════════════
+
+As each field is found, you see:
+
+          ┌──────────────────────────────────────────────────────┐
+          │            ✓ Found: Job Title                       │ ← Toast notification
+          └──────────────────────────────────────────────────────┘
+           
+           On the page:
+           
+        ┌────────────────┐
+        │ ◉ ← Pulsing    │
+        │ Software       │
+        │ Engineer       │  ← YELLOW HIGHLIGHT with "Job Title" label
+        │                │
+        └────────────────┘
+
+
+STEP 3: HIGHLIGHTED FIELDS STAY VISIBLE
+═══════════════════════════════════════════════════════════════════════════════
+
+After parsing, the page shows all found data highlighted:
+
+    ┌─────────────────────────────────────────────────────────────────┐
+    │                                                                 │
+    │  YELLOW HIGHLIGHT          ╭─────────────╮                    │
+    │  + "Job Title" LABEL       │ Job Title   │                    │
+    │                            ╰─────────────╯                    │
+    │                                                                 │
+    │  Software Engineer          ← Software Engineer                │
+    │  San Francisco, CA          ← Location highlighted            │
+    │  $120k - $180k              ← Salary highlighted              │
+    │                                                                 │
+    │  [Rest of job description...]                                 │
+    │                                                                 │
+    └─────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+
+
+STEP 4: PAYFAIR BADGE + ANALYSIS POPUP
+═══════════════════════════════════════════════════════════════════════════════
+
+At the bottom-right corner:
+
+    ┌────────────────────────┐
+    │  💰 Analyze with       │ ← Click this
+    │     PayFair            │
+    └────────────────────────┘
+
+Click it to open the popup showing results with CONFIDENCE SCORE:
+
+    ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+    ┃ 💰 PayFair                             ┃
+    ┃                                        ┃
+    ┃ ✅ 85% - High Confidence              ┃ ← Score with emoji
+    ┃ ℹ️ Missing: None                       ┃
+    ┃                                        ┃
+    ┃ 👩 Female Salary: $120,000            ┃ ← Only shows fields found
+    ┃ 👨 Male Salary: $150,000              ┃
+    ┃ 💔 Annual Gap: $30,000 (20%)          ┃
+    ┃                                        ┃
+    ┃ 💡 Take Action                        ┃
+    ┃ Target: $150,000                      ┃
+    ┃ Ask for: 25% raise                    ┃
+    ┃                                        ┃
+    ┃ [Debug] ...                           ┃
+    ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+═══════════════════════════════════════════════════════════════════════════════
+
+
+STEP 5: DEBUG PANEL - SEE EXACTLY WHAT WAS EXTRACTED
+═══════════════════════════════════════════════════════════════════════════════
+
+Click "Debug" link in the popup to see:
+
+    ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+    ┃ 📊 Extracted Data                      ┃
+    ┃                                        ┃
+    ┃ job_title: Software Engineer           ┃ ← Found (green)
+    ┃ location: San Francisco, CA            ┃ ← Found (green)
+    ┃ salary: 150000                         ┃ ← Found (green)
+    ┃ years_exp: 0                           ┃
+    ┃ source: linkedin                       ┃
+    ┃ url: https://linkedin.com/...         ┃
+    ┃                                        ┃
+    ┃ Missing: (none)                        ┃ ← No missing fields
+    ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+═══════════════════════════════════════════════════════════════════════════════
+
+
+TROUBLESHOOTING SCENARIOS
+═════════════════════════════════════════════════════════════════════════════
+
+Scenario A: MISSING SALARY
+─────────────────────────────────────────────────────────────────────────────
+
+If salary isn't shown on the job posting:
+
+    Popup shows:
+    ┌──────────────────────────────────────┐
+    │ ⚠️ 45% - Low Confidence              │
+    │ ℹ️ Missing: Female Salary, Gap Data  │
+    │                                      │
+    │ 📝 Software Engineer                 │
+    │ 📍 San Francisco, CA                 │
+    │                                      │
+    │ [Salary cards hidden - not found]   │
+    └──────────────────────────────────────┘
+
+    Debug panel shows:
+    ┌──────────────────────────────────────┐
+    │ job_title: Software Engineer         │
+    │ location: San Francisco, CA          │
+    │ salary: null              ← Missing! │
+    │ years_exp: 0                         │
+    │                                      │
+    │ Missing: salary                      │
+    └──────────────────────────────────────┘
+
+
+Scenario B: WRONG PAGE STRUCTURE
+─────────────────────────────────────────────────────────────────────────────
+
+If the page doesn't have expected selectors (site redesign):
+
+    Content script tries all known selectors, if nothing found:
+    
+    Debug panel shows:
+    ┌──────────────────────────────────────┐
+    │ No data detected on page             │
+    │                                      │
+    │ [Check browser DevTools Console      │
+    │  for "PayFair:" logs]                │
+    └──────────────────────────────────────┘
+
+    Action: Report issue, include page URL
+
+
+═════════════════════════════════════════════════════════════════════════════════
+
+WHAT THE ANIMATIONS TELL YOU:
+─────────────────────────────────────────────────────────────────────────────
+
+✓ Scanner line sweeps = Page scanning active
+✓ Pulsing cursor = Data found at this location  
+✓ Notification "✓ Found: X" = Field successfully extracted
+✓ Yellow highlight = This is what was used for analysis
+✓ Confidence high (✅) = All important fields found
+⚠️ Confidence medium (⚠️) = Some fields missing but analysis possible
+❌ Confidence low (❌) = Critical fields missing, low data quality
+
+═════════════════════════════════════════════════════════════════════════════════

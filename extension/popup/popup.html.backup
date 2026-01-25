@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>💰 PayFair</h1>
+      <p class="tagline">Gender Pay Equity Analysis</p>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Analyzing salary data...</p>
+    </div>
+
+    <!-- Error State -->
+    <div id="error" class="error hidden">
+      <p id="error-message"></p>
+      <button id="retry-btn">Try Again</button>
+    </div>
+
+    <!-- Results -->
+    <div id="results" class="hidden">
+      <!-- Job Info -->
+      <div class="job-info">
+        <h2 id="job-title"></h2>
+        <p id="job-location"></p>
+      </div>
+
+      <!-- Salary Comparison -->
+      <div class="comparison">
+        <div class="salary-card female">
+          <span class="label">Female Salary</span>
+          <span class="amount" id="female-salary"></span>
+        </div>
+        
+        <div class="salary-card male">
+          <span class="label">Male Salary</span>
+          <span class="amount" id="male-salary"></span>
+        </div>
+      </div>
+
+      <!-- Gap Metrics -->
+      <div class="metrics">
+        <div class="metric-card highlight">
+          <span class="metric-label">Annual Gap</span>
+          <span class="metric-value" id="annual-gap"></span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Per Dollar</span>
+          <span class="metric-value" id="per-dollar"></span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Monthly Loss</span>
+          <span class="metric-value" id="monthly-gap"></span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Lifetime Impact</span>
+          <span class="metric-value" id="lifetime-loss"></span>
+        </div>
+      </div>
+
+      <!-- Negotiation Tips -->
+      <div class="negotiation-section">
+        <h3>💡 Take Action</h3>
+        <div class="tip-card">
+          <p class="tip-label">Target Salary</p>
+          <p class="tip-value" id="target-salary"></p>
+        </div>
+        <div class="tip-card">
+          <p class="tip-label">Ask For</p>
+          <p class="tip-value" id="increase-needed"></p>
+        </div>
+        <div id="wolfram-tips" class="wolfram-tips">
+          <!-- Dynamic tips from Wolfram -->
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button id="copy-data" class="btn-secondary">Copy Data</button>
+        <button id="detailed-report" class="btn-primary">Full Report</button>
+      </div>
+    </div>
+
+    <!-- Manual Input (fallback) -->
+    <div id="manual-input" class="hidden">
+      <h3>Enter Job Details</h3>
+      <form id="manual-form">
+        <input type="text" id="input-title" placeholder="Job Title" required>
+        <input type="number" id="input-years" placeholder="Years Experience" min="0" required>
+        <input type="text" id="input-location" placeholder="Location" required>
+        <button type="submit" class="btn-primary">Analyze</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

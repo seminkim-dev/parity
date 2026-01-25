@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>💰 PayFair</h1>
+      <p class="tagline">Gender Pay Equity Analysis</p>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Analyzing salary data...</p>
+    </div>
+
+    <!-- Error State -->
+    <div id="error" class="error hidden">
+      <p id="error-message"></p>
+      <button id="retry-btn" class="btn-secondary">Try Again</button>
+    </div>
+
+    <!-- Results -->
+    <div id="results" class="hidden">
+      <!-- Confidence Score -->
+      <div class="confidence-indicator">
+        <span id="confidence-score" class="confidence-badge">Loading...</span>
+        <p id="data-quality" class="data-quality hidden"></p>
+      </div>
+
+      <!-- Job Info -->
+      <div class="job-info">
+        <h2 id="job-title">Software Engineer</h2>
+        <p id="job-location">📍 United States</p>
+      </div>
+
+      <!-- Salary Comparison -->
+      <div class="comparison">
+        <div class="salary-card female">
+          <span class="label">Female Salary</span>
+          <span class="amount" id="female-salary">$157,500</span>
+        </div>
+        
+        <div class="salary-card male">
+          <span class="label">Male Salary</span>
+          <span class="amount" id="male-salary">$192,500</span>
+        </div>
+      </div>
+
+      <!-- Gap Metrics -->
+      <div class="metrics">
+        <div class="metric-card highlight">
+          <span class="metric-label">Annual Gap</span>
+          <span class="metric-value" id="annual-gap">-$35,000 (18%)</span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Per Dollar</span>
+          <span class="metric-value" id="per-dollar">$0.82</span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Monthly Loss</span>
+          <span class="metric-value" id="monthly-gap">-$2,917</span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Lifetime Impact</span>
+          <span class="metric-value" id="lifetime-loss">$1,400,000</span>
+        </div>
+      </div>
+
+      <!-- Negotiation Tips -->
+      <div class="negotiation-section">
+        <h3>💡 Take Action</h3>
+        <div class="tip-card">
+          <p class="tip-label">Target Salary</p>
+          <p class="tip-value" id="target-salary">$192,500</p>
+        </div>
+        <div class="tip-card">
+          <p class="tip-label">Ask For</p>
+          <p class="tip-value" id="increase-needed">22.3% raise</p>
+        </div>
+        <div id="wolfram-tips" class="wolfram-tips">
+          <ul>
+            <li>Cite industry benchmarks for your role</li>
+            <li>Document quantifiable achievements</li>
+            <li>Request equity review with HR</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button id="copy-data" class="btn-secondary">📋 Copy</button>
+        <button id="save-data" class="btn-secondary">💾 Save</button>
+      </div>
+    </div>
+
+    <!-- On-page analysis controls -->
+    <div id="manual-input" class="hidden">
+      <h3>Analyze this job posting</h3>
+      <p class="helper-text">PayFair will parse the current page, highlight the text it uses, and run the analysis.</p>
+      <div class="actions" style="justify-content: center; gap: 12px; margin-top: 12px;">
+        <button id="analyze-page" class="btn-primary">Analyze this page</button>
+        <button id="open-web" class="btn-secondary">Open PayFair website</button>
+        <button id="test-btn" class="btn-secondary">📊 Test Mode</button>
+      </div>
+      <p class="helper-text" style="margin-top: 10px;">Need to enter custom info? Use the website for full input.</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <a href="#" id="about-link">About PayFair</a>
+      <span class="separator">•</span>
+      <a href="#" id="settings-link">Settings</a>
+      <span class="separator">•</span>
+      <a href="#" id="debug-toggle">Debug</a>
+    </div>
+
+    <!-- Debug Panel -->
+    <div id="debug-panel" class="hidden debug-panel">
+      <h4>📊 Extracted Data</h4>
+      <div id="debug-content" class="debug-content"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

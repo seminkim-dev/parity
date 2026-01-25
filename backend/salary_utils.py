@@ -120,20 +120,32 @@ def calculate_experience_adjustment(base_salary, years_exp, job_category='techno
     return round(current_salary, 2)
 
 
-def calculate_lifetime_earnings_loss(annual_gap, years_remaining=30):
+def calculate_lifetime_earnings_loss(annual_gap, years_remaining=30, growth_rate=0.03):
     """
-    Calculate total earnings lost over a career due to pay gap.
+    Calculate total earnings lost over remaining career due to pay gap.
     
-    Assumes gap remains constant (conservative estimate - gaps often widen).
+    Assumes the percentage gap remains constant, so as both salaries grow
+    with typical annual raises (inflation + merit), the dollar gap grows.
+    
+    Note: This is separate from the tiered growth model used for experience
+    adjustment. That model reflects early-career rapid growth. This model
+    assumes you're already established and projects steady future raises.
     
     Args:
-        annual_gap (float): Annual salary gap in dollars
+        annual_gap (float): Current annual salary gap in dollars
         years_remaining (int): Years remaining in career (default 30)
+        growth_rate (float): Expected annual salary growth rate (default 0.03)
         
     Returns:
-        float: Total lifetime earnings loss
+        float: Total lifetime earnings loss with growth adjustment
     """
-    return round(annual_gap * years_remaining, 2)
+    total_loss = 0.0
+    for year in range(years_remaining):
+        # Each year, the gap grows with salary increases
+        year_gap = annual_gap * ((1 + growth_rate) ** year)
+        total_loss += year_gap
+    
+    return round(total_loss, 2)
 
 
 def format_currency(amount):
