@@ -1,0 +1,167 @@
+{
+  "software_engineer": {
+    "title": "Software Engineer",
+    "male_median": 120000,
+    "female_median": 98000,
+    "gap_percent": 18.3,
+    "gap_dollars": 22000,
+    "source": "Bureau of Labor Statistics 2024",
+    "industry": "Technology",
+    "sample_size": 45000,
+    "experience_growth_rate": 5000
+  },
+  "data_scientist": {
+    "title": "Data Scientist",
+    "male_median": 130000,
+    "female_median": 105000,
+    "gap_percent": 19.2,
+    "gap_dollars": 25000,
+    "source": "Bureau of Labor Statistics 2024",
+    "industry": "Technology",
+    "sample_size": 28000,
+    "experience_growth_rate": 5500
+  },
+  "product_manager": {
+    "title": "Product Manager",
+    "male_median": 135000,
+    "female_median": 110000,
+    "gap_percent": 18.5,
+    "gap_dollars": 25000,
+    "source": "Glassdoor 2024",
+    "industry": "Technology",
+    "sample_size": 32000,
+    "experience_growth_rate": 6000
+  },
+  "ux_designer": {
+    "title": "UX Designer",
+    "male_median": 95000,
+    "female_median": 82000,
+    "gap_percent": 13.7,
+    "gap_dollars": 13000,
+    "source": "Bureau of Labor Statistics 2024",
+    "industry": "Technology",
+    "sample_size": 18000,
+    "experience_growth_rate": 4000
+  },
+  "marketing_manager": {
+    "title": "Marketing Manager",
+    "male_median": 105000,
+    "female_median": 85000,
+    "gap_percent": 19.0,
+    "gap_dollars": 20000,
+    "source": "Bureau of Labor Statistics 2024",
+    "industry": "Business",
+    "sample_size": 42000,
+    "experience_growth_rate": 4500
+  },
+  "financial_analyst": {
+    "title": "Financial Analyst",
+    "male_median": 92000,
+    "female_median": 78000,
+    "gap_percent": 15.2,
+    "gap_dollars": 14000,
+    "source": "Bureau of Labor Statistics 2024",
+    "industry": "Finance",
+    "sample_size": 38000,
+    "experience_growth_rate": 3500
+  },
+  "registered_nurse": {
+    "title": "Registered Nurse",
+    "male_median": 82000,
+    "female_median": 75000,
+    "gap_percent": 8.5,
+    "gap_dollars": 7000,
+    "source": "Bureau of Labor Statistics 2024",
+    "industry": "Healthcare",
+    "sample_size": 125000,
+    "experience_growth_rate": 2500
+  },
+  "teacher": {
+    "title": "Teacher (K-12)",
+    "male_median": 62000,
+    "female_median": 58000,
+    "gap_percent": 6.5,
+    "gap_dollars": 4000,
+    "source": "Bureau of Labor Statistics 2024",
+    "industry": "Education",
+    "sample_size": 180000,
+    "experience_growth_rate": 1500
+  },
+  "accountant": {
+    "title": "Accountant",
+    "male_median": 78000,
+    "female_median": 68000,
+    "gap_percent": 12.8,
+    "gap_dollars": 10000,
+    "source": "Bureau of Labor Statistics 2024",
+    "industry": "Finance",
+    "sample_size": 52000,
+    "experience_growth_rate": 3000
+  },
+  "hr_manager": {
+    "title": "HR Manager",
+    "male_median": 98000,
+    "female_median": 82000,
+    "gap_percent": 16.3,
+    "gap_dollars": 16000,
+    "source": "Bureau of Labor Statistics 2024",
+    "industry": "Business",
+    "sample_size": 35000,
+    "experience_growth_rate": 3500
+  },
+  "sales_representative": {
+    "title": "Sales Representative",
+    "male_median": 72000,
+    "female_median": 58000,
+    "gap_percent": 19.4,
+    "gap_dollars": 14000,
+    "source": "Bureau of Labor Statistics 2024",
+    "industry": "Sales",
+    "sample_size": 68000,
+    "experience_growth_rate": 3000
+  },
+  "project_manager": {
+    "title": "Project Manager",
+    "male_median": 110000,
+    "female_median": 92000,
+    "gap_percent": 16.4,
+    "gap_dollars": 18000,
+    "source": "Bureau of Labor Statistics 2024",
+    "industry": "Business",
+    "sample_size": 48000,
+    "experience_growth_rate": 4500
+  },
+  "graphic_designer": {
+    "title": "Graphic Designer",
+    "male_median": 58000,
+    "female_median": 52000,
+    "gap_percent": 10.3,
+    "gap_dollars": 6000,
+    "source": "Bureau of Labor Statistics 2024",
+    "industry": "Creative",
+    "sample_size": 28000,
+    "experience_growth_rate": 2000
+  },
+  "business_analyst": {
+    "title": "Business Analyst",
+    "male_median": 88000,
+    "female_median": 75000,
+    "gap_percent": 14.8,
+    "gap_dollars": 13000,
+    "source": "Bureau of Labor Statistics 2024",
+    "industry": "Business",
+    "sample_size": 42000,
+    "experience_growth_rate": 3500
+  },
+  "web_developer": {
+    "title": "Web Developer",
+    "male_median": 85000,
+    "female_median": 72000,
+    "gap_percent": 15.3,
+    "gap_dollars": 13000,
+    "source": "Bureau of Labor Statistics 2024",
+    "industry": "Technology",
+    "sample_size": 38000,
+    "experience_growth_rate": 3500
+  }
+}
