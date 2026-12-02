@@ -2,7 +2,7 @@
 
 Parity is a workplace equity tool that calculates the gender pay gap for a given job role, showing the gap in dollars per paycheck, per year, and over a 30-year career. It runs as a React web dashboard and as a Chrome extension that reads LinkedIn job postings, and both use the same Flask backend.
 
-**RoseHack 2026 (UC Riverside):** Best Female Hacker, Wolfram Award. See [Devpost](https://devpost.com/software/parity-r0e8bt).
+Built solo at **RoseHack 2026 (UC Riverside):** Best Female Hacker, Wolfram Award. See [Devpost](https://devpost.com/software/parity-r0e8bt).
 
 <!-- TODO: screenshots -->
 <!--
