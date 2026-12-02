@@ -38,24 +38,13 @@ Pay gap statistics usually come as national averages, separate from the decision
 
 ## Architecture
 
-```
- ┌──────────────────────┐      ┌──────────────────────┐
- │  React dashboard     │      │  Chrome extension    │
- │  (localhost:3000)    │      │  content script →    │
- │                      │      │  service worker →    │
- │                      │      │  popup               │
- └──────────┬───────────┘      └──────────┬───────────┘
-            │        REST (JSON)          │
-            └──────────────┬──────────────┘
-                           ▼
-              ┌─────────────────────────┐
-              │  Flask API  (:5001)     │
-              │  PayFairAnalyzer        │
-              └────────────┬────────────┘
-          ┌────────────────┼─────────────────┐
-          ▼                ▼                 ▼
-  Baseline dataset    Wolfram|Alpha     Wolfram Cloud
-  (Census / BLS JSON)   API (optional)   APIFunction (optional)
+```mermaid
+flowchart LR
+    A[React dashboard] -->|REST / JSON| C[Flask API]
+    B[Chrome<br/>extension] -->|REST / JSON| C
+    C --> D[("Baseline dataset<br/>Census / BLS")]
+    C -.->|Optional, 5s timeout| E["Wolfram|Alpha<br/>API"]
+    C -.->|Optional, 2s timeout| F["Wolfram Cloud<br/>APIFunction"]
 ```
 
 Salary lookups go through three tiers, so a slow or missing external API never blocks a response. The local baseline dataset comes first. Wolfram|Alpha is next, with a 5-second timeout. If neither has the role, the salary is estimated from the most similar roles in the dataset. Every response includes a `data_source` field and a `used_wolfram` flag, so the client can show where the numbers came from.
