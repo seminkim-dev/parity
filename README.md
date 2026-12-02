@@ -59,6 +59,7 @@ Salary lookups go through three tiers, so a slow or missing external API never b
 - **Bureau of Labor Statistics (BLS), Occupational Employment and Wage Statistics:** wage and career progression data
 
 Roles not in the dataset are looked up through Wolfram|Alpha if an API key is configured.
+
 ---
 
 ## How the calculations work
