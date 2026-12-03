@@ -57,6 +57,8 @@ const IconBalance = () => (
   </svg>
 );
 
+const formatYears = (n) => `${n} ${Number(n) === 1 ? 'year' : 'years'}`;
+
 function PayFair() {
   const [formData, setFormData] = useState({
     job_title: '',
@@ -280,8 +282,7 @@ function PayFair() {
                 </div>
                 <div className="summary-item">
                   <span className="summary-label">Experience:</span>
-                  <span className="summary-value">{results.years_experience} years</span>
-                </div>
+                  <span className="summary-value">{formatYears(results.years_experience)}</span>                </div>
                 <div className="summary-item">
                   <span className="summary-label">Location:</span>
                   <span className="summary-value">{results.location}</span>
@@ -499,8 +500,7 @@ function PayFair() {
             <div className="results-header">
               <h2>{results.job_title}</h2>
               <div className="results-meta">
-                <span>{results.years_experience} years experience</span>
-                <span>•</span>
+                <span>{formatYears(results.years_experience)} experience</span>                <span>•</span>
                 <span>{results.location}</span>
                 {formData.education && (
                   <>
