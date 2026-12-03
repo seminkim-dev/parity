@@ -487,13 +487,6 @@ body {
   border-left: 3px solid #3b82f6;
 }
 
-.source-content {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  font-size: 0.85em;
-}
-
 .source-icon {
   width: 16px;
   height: 16px;
@@ -501,16 +494,6 @@ body {
   flex-shrink: 0;
   margin-top: 2px;
   stroke-width: 2;
-}
-
-.source-text {
-  color: var(--light-text);
-  line-height: 1.5;
-}
-
-.source-text strong {
-  color: var(--dark-text);
-  font-weight: 600;
 }
 
 .source-note {
@@ -828,18 +811,20 @@ body {
   margin-top: 32px;
   padding-top: 20px;
   border-top: 2px solid var(--light-green);
-  text-align: center;
-}
-
-.data-attribution p {
-  margin: 0;
-  color: var(--light-text);
   font-size: 0.85em;
-  line-height: 1.6;
+  color: var(--light-text);
 }
 
-.data-attribution small {
-  color: var(--light-text);
+.data-attribution strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--dark-text, inherit);
+}
+
+.source-list {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.8;
 }
 
 /* Loading State */
@@ -861,10 +846,6 @@ body {
 @media (max-width: 640px) {
   .payfair-header h1 {
     font-size: 1.8em;
-  }
-  
-  .results-section {
-    padding: 20px;
   }
   
   .chart-container {

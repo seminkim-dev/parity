@@ -64,7 +64,7 @@ function PayFair() {
     job_title: '',
     years_experience: '',
     location: 'United States',
-    age: '',
+    age_group: '',
     education: ''
   });
 
@@ -97,12 +97,31 @@ function PayFair() {
   const [formCollapsed, setFormCollapsed] = useState(false);
 
   const locations = ['California', 'New York', 'Texas', 'Florida', 'Illinois', 'Pennsylvania'];
-  const educationOptions = ['B.A.', 'B.S.', 'M.A.', 'M.S.', 'MBA', 'Ph.D.', 'Associate', 'Bootcamp', 'Other'];
+  const [ageOptions, setAgeOptions] = useState([]);
+  const [educationOptions, setEducationOptions] = useState([]);
 
-  // Load available jobs when component mounts
+  // Load jobs and age/education options when the component mounts
   React.useEffect(() => {
     fetchAvailableJobs();
+    fetchDemographicOptions();
   }, []);
+
+  // Age groups and education levels come from the API, which reads them
+  // from the same BLS data file the calculations use
+  const fetchDemographicOptions = async () => {
+    try {
+      const response = await axios.get('http://localhost:5001/api/payfair/demographics', {
+        timeout: 5000
+      });
+      setAgeOptions(response.data.age_groups);
+      setEducationOptions(response.data.education_levels);
+    } catch (err) {
+      console.error('Could not load age and education options:', err.message);
+    }
+  };
+
+  // Find the display label for a key, e.g. 'masters' -> "Master's degree"
+  const labelFor = (options, key) => options.find((option) => option.key === key)?.label;
 
   // Close dropdowns when clicking outside
   React.useEffect(() => {
@@ -235,14 +254,14 @@ function PayFair() {
           fontSize: '0.9em',
           fontWeight: '600'
         }}>
-          ${Math.round(payload[0].value).toLocaleString()}
+          {label}: ${Math.round(payload[0].value).toLocaleString()}
         </div>
       );
     }
     return null;
   };
 
-    const salaryChartData = results ? [
+  const salaryChartData = results ? [
     {
       name: "Women's median",
       value: results.female_salary,
@@ -287,8 +306,12 @@ function PayFair() {
                   <span className="summary-value">{results.location}</span>
                 </div>
                 <div className="summary-item">
+                  <span className="summary-label">Age:</span>
+                  <span className="summary-value">{labelFor(ageOptions, results.adjustments?.age_group) || 'Not specified'}</span>
+                </div>
+                <div className="summary-item">
                   <span className="summary-label">Education:</span>
-                  <span className="summary-value">{formData.education || 'Not specified'}</span>
+                  <span className="summary-value">{labelFor(educationOptions, results.adjustments?.education) || 'Not specified'}</span>
                 </div>
               </div>
               <div className="summary-footer">
@@ -415,37 +438,20 @@ function PayFair() {
                   </div>
                 </div>
 
-                {/* Age */}
+                {/* Age group */}
                 <div className="form-group">
                   <label>Age</label>
-                  <div className="input-with-controls">
-                    <input
-                      type="text"
-                      value={formData.age}
-                      onChange={(e) => setFormData({ ...formData, age: e.target.value })}
-                      placeholder="e.g., 28 or 30-49"
-                      className="form-input"
-                    />
-                    <button
-                      type="button"
-                      className="control-btn"
-                      onClick={() => {
-                        const current = parseInt(formData.age) || 0;
-                        if (current > 16) setFormData({ ...formData, age: String(current - 1) });
-                      }}
+                  <div className="dropdown-wrapper">
+                    <select
+                      value={formData.age_group}
+                      onChange={(e) => setFormData({ ...formData, age_group: e.target.value })}
+                      className="dropdown-input"
                     >
-                      −
-                    </button>
-                    <button
-                      type="button"
-                      className="control-btn"
-                      onClick={() => {
-                        const current = parseInt(formData.age) || 0;
-                        if (current < 100) setFormData({ ...formData, age: String(current + 1) });
-                      }}
-                    >
-                      +
-                    </button>
+                      <option value="">Select age group...</option>
+                      {ageOptions.map((option) => (
+                        <option key={option.key} value={option.key}>{option.label}</option>
+                      ))}
+                    </select>
                   </div>
                 </div>
               </div>
@@ -462,7 +468,7 @@ function PayFair() {
                     >
                       <option value="">Select degree...</option>
                       {educationOptions.map((option) => (
-                        <option key={option} value={option}>{option}</option>
+                        <option key={option.key} value={option.key}>{option.label}</option>
                       ))}
                     </select>
                   </div>
@@ -498,36 +504,6 @@ function PayFair() {
             {/* Header */}
             <div className="results-header">
               <h2>{results.job_title}</h2>
-              <div className="results-meta">
-                <span>{formatYears(results.years_experience)} experience</span>                <span>•</span>
-                <span>{results.location}</span>
-                {formData.education && (
-                  <>
-                    <span>•</span>
-                    <span>Education: {formData.education}</span>
-                  </>
-                )}
-              </div>
-              <div className="results-source-top">
-                <div className="source-content">
-                  <svg className="source-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                    <circle cx="12" cy="12" r="10" strokeWidth="2" />
-                    <path d="M12 6v6m0 4v0" strokeWidth="2" />
-                  </svg>
-                  <div className="source-text">
-                    {results.used_wolfram && (
-                      <div style={{ marginBottom: '12px', fontSize: '0.85em', fontStyle: 'italic' }}>
-                        <strong>Note:</strong> Salary data for this role from <a href="https://www.wolframalpha.com/" target="_blank" rel="noreferrer">Wolfram|Alpha</a>
-                      </div>
-                    )}
-                    <strong>Data Sources</strong>
-                    <div style={{ marginTop: '8px', fontSize: '0.9em', lineHeight: '1.6' }}>
-                      <div>• <a href="https://www.bls.gov/oes/" target="_blank" rel="noreferrer">BLS Occupational Employment & Wages (2024)</a></div>
-                      <div>• <a href="https://www.census.gov/programs-surveys/acs" target="_blank" rel="noreferrer">U.S. Census American Community Survey (2024)</a></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
 
             {/* Salary Comparison Chart */}
@@ -667,12 +643,22 @@ function PayFair() {
               )}
             </div>
 
-            {/* Data Attribution Footer */}
+            {/* Data sources */}
             <div className="data-attribution">
-              {results.used_wolfram ? (
-                <p><small>✓ This analysis uses real-time market data from Wolfram|Alpha combined with U.S. government statistics for enhanced accuracy.</small></p>
-              ) : (
-                <p><small>Based on U.S. Bureau of Labor Statistics and Census Bureau data.</small></p>)}
+              <strong>Data sources</strong>
+              <ul className="source-list">
+                <li><a href="https://www.bls.gov/oes/" target="_blank" rel="noreferrer">BLS Occupational Employment and Wage Statistics (2024)</a></li>
+                <li><a href="https://www.census.gov/programs-surveys/acs" target="_blank" rel="noreferrer">U.S. Census American Community Survey (2024)</a></li>
+                {results.adjustments?.age_group && (
+                  <li><a href="https://www.bls.gov/opub/reports/womens-earnings/2024/home.htm" target="_blank" rel="noreferrer">BLS, Highlights of Women's Earnings in 2024</a> (age adjustment)</li>
+                )}
+                {results.adjustments?.education && (
+                  <li><a href="https://www.bls.gov/cps/cpsaat37b.htm" target="_blank" rel="noreferrer">BLS Current Population Survey, Table 37b (2024)</a> (education adjustment)</li>
+                )}
+                {results.used_wolfram && (
+                  <li>Salary for this role from <a href="https://www.wolframalpha.com/" target="_blank" rel="noreferrer">Wolfram|Alpha</a></li>
+                )}
+              </ul>
             </div>
           </div>
         )}

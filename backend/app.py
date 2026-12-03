@@ -135,13 +135,24 @@ def analyze_payfair():
         job_title, years_experience, location,
         age_group=age_group, education=education
     )
-        
+
     # Return result
     if result['success']:
         return jsonify(result), 200
     else:
         return jsonify(result), 404
 
+@app.route('/api/payfair/demographics', methods=['GET'])
+def get_demographic_options():
+    """List the age groups and education levels the API accepts, with display labels."""
+    def to_options(groups):
+        return [{'key': key, 'label': group['label']} for key, group in groups.items()]
+
+    return jsonify({
+        'success': True,
+        'age_groups': to_options(DEMOGRAPHIC_DATA['age']['groups']),
+        'education_levels': to_options(DEMOGRAPHIC_DATA['education']['groups'])
+    }), 200
 
 @app.route('/api/payfair/jobs', methods=['GET'])
 def get_available_jobs():
