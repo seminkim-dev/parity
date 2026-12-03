@@ -12,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from payfair_analyzer import PayFairAnalyzer
+from salary_utils import DEMOGRAPHIC_DATA
 from config import DEBUG, HOST, PORT, CORS_ORIGINS, APP_NAME, VERSION
 
 # Initialize Flask app
@@ -87,8 +88,9 @@ def analyze_payfair():
     job_title = data.get('job_title', '').strip()
     years_experience = data.get('years_experience', '')
     location = data.get('location', 'United States')
-    age = data.get('age', '')  # Optional age - user can input any value
-    
+    age_group = data.get('age_group') or None
+    education = data.get('education') or None
+
     # Validate inputs
     if not job_title:
         return jsonify({
@@ -113,12 +115,27 @@ def analyze_payfair():
             'error': 'years_experience must be a number'
         }), 400
     
-    # Age is accepted as free-form text (will be categorized later if needed for analytics)
-    # No validation required - user can input: "28", "30-49", or any other format
-    
+    # Validate optional demographics against the groups in the BLS data file
+    valid_age_groups = DEMOGRAPHIC_DATA['age']['groups']
+    if age_group and age_group not in valid_age_groups:
+        return jsonify({
+            'success': False,
+            'error': f"age_group must be one of: {', '.join(valid_age_groups)}"
+        }), 400
+
+    valid_education = DEMOGRAPHIC_DATA['education']['groups']
+    if education and education not in valid_education:
+        return jsonify({
+            'success': False,
+            'error': f"education must be one of: {', '.join(valid_education)}"
+        }), 400
+
     # Analyze pay gap
-    result = payfair.analyze_pay_gap(job_title, years_experience, location)
-    
+    result = payfair.analyze_pay_gap(
+        job_title, years_experience, location,
+        age_group=age_group, education=education
+    )
+        
     # Return result
     if result['success']:
         return jsonify(result), 200
