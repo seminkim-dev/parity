@@ -1,0 +1,31 @@
+{
+  "_source": {
+    "age": "BLS, Highlights of Women's Earnings in 2024, Table 1 (2024 annual averages, full-time wage and salary workers). https://www.bls.gov/opub/reports/womens-earnings/2024/home.htm",
+    "education": "BLS, Current Population Survey, Table 37b, 2024 annual averages, workers age 25 and over. https://www.bls.gov/cps/cpsaat37b.htm",
+    "units": "Median usual weekly earnings, USD"
+  },
+  "age": {
+    "reference": { "label": "All ages (16+)", "women": 1043, "men": 1261 },
+    "groups": {
+      "16-24": { "label": "16 to 24", "women": 709, "men": 778 },
+      "25-34": { "label": "25 to 34", "women": 1023, "men": 1158 },
+      "35-44": { "label": "35 to 44", "women": 1147, "men": 1414 },
+      "45-54": { "label": "45 to 54", "women": 1166, "men": 1467 },
+      "55-64": { "label": "55 to 64", "women": 1088, "men": 1421 },
+      "65+": { "label": "65 and over", "women": 1005, "men": 1300 }
+    }
+  },
+  "education": {
+    "reference_key": "bachelors",
+    "groups": {
+      "less_than_hs": { "label": "Less than high school", "women": 663, "men": 788 },
+      "high_school": { "label": "High school diploma", "women": 805, "men": 1033 },
+      "some_college": { "label": "Some college, no degree", "women": 898, "men": 1170 },
+      "associate": { "label": "Associate degree", "women": 950, "men": 1255 },
+      "bachelors": { "label": "Bachelor's degree", "women": 1344, "men": 1770 },
+      "masters": { "label": "Master's degree", "women": 1604, "men": 2133 },
+      "professional": { "label": "Professional degree (JD, MD)", "women": 2129, "men": 2707 },
+      "doctoral": { "label": "Doctoral degree", "women": 2040, "men": 2485 }
+    }
+  }
+}
