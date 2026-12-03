@@ -1,0 +1,59 @@
+/* ===== Global styles: colors, fonts, page layout ===== */
+
+:root {
+  /* Colors */
+  --primary-green: #1f3b73; /* primary deep blue */
+  --primary-dark: #102348;  /* darker navy */
+  --light-green: #eaf1fb;   /* light blue surface */
+  --accent-green: #3b82f6;  /* mid blue accent */
+  --accent-purple: #e8567d; /* coral/pink accent for female */
+  --dark-text: #0f172a;
+  --light-text: #6b7280;
+  --border-color: #d7e3f7;
+  --bg-light: #f6f8fc;
+
+  /* Fonts */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'Roboto', sans-serif;
+  --font-heading: 'Lora', Georgia, serif;
+  --font-mono: 'Menlo', 'Monaco', 'Courier New', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eaf1fb 0%, #dbeafe 40%, #eef2ff 75%, #ffffff 100%);
+  background-attachment: fixed;
+}
+
+body {
+  color: var(--dark-text);
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+}
+
+code {
+  font-family: var(--font-mono);
+}
+
+.App {
+  min-height: 100vh;
+  padding: clamp(15px, 5vw, 40px) clamp(10px, 3vw, 20px);
+}
+
+@media (max-width: 640px) {
+  .App {
+    padding: 15px 10px;
+  }
+}

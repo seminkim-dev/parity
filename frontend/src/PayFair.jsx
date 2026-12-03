@@ -650,10 +650,10 @@ function PayFair() {
                 <li><a href="https://www.bls.gov/oes/" target="_blank" rel="noreferrer">BLS Occupational Employment and Wage Statistics (2024)</a></li>
                 <li><a href="https://www.census.gov/programs-surveys/acs" target="_blank" rel="noreferrer">U.S. Census American Community Survey (2024)</a></li>
                 {results.adjustments?.age_group && (
-                  <li><a href="https://www.bls.gov/opub/reports/womens-earnings/2024/home.htm" target="_blank" rel="noreferrer">BLS, Highlights of Women's Earnings in 2024</a> (age adjustment)</li>
+                  <li><a href="https://www.bls.gov/opub/reports/womens-earnings/2024/home.htm" target="_blank" rel="noreferrer">BLS, Highlights of Women's Earnings in 2024</a></li>
                 )}
                 {results.adjustments?.education && (
-                  <li><a href="https://www.bls.gov/cps/cpsaat37b.htm" target="_blank" rel="noreferrer">BLS Current Population Survey, Table 37b (2024)</a> (education adjustment)</li>
+                  <li><a href="https://www.bls.gov/cps/cpsaat37b.htm" target="_blank" rel="noreferrer">BLS Current Population Survey, Table 37b (2024)</a></li>
                 )}
                 {results.used_wolfram && (
                   <li>Salary for this role from <a href="https://www.wolframalpha.com/" target="_blank" rel="noreferrer">Wolfram|Alpha</a></li>
