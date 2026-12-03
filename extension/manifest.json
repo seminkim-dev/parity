@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "PayFair - Gender Pay Gap Analyzer",
+  "name": "Parity - Gender Pay Gap Analyzer",
   "version": "1.0.0",
   "description": "Real-time salary equity analysis for job postings",
   "permissions": [

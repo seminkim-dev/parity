@@ -225,8 +225,7 @@ function PayFair() {
   // Custom tooltip for salary chart
   const CustomTooltip = ({ active, payload }) => {
     if (active && payload && payload.length) {
-      const isYourSalary = payload[0].name === 'Your Salary';
-      const label = isYourSalary ? 'Your Salary' : 'Salary';
+      const label = payload[0].payload.name;
       return (
         <div style={{
           backgroundColor: '#fff',
@@ -236,21 +235,21 @@ function PayFair() {
           fontSize: '0.9em',
           fontWeight: '600'
         }}>
-          {label}: ${payload[0].value.toLocaleString()}
+          ${Math.round(payload[0].value).toLocaleString()}
         </div>
       );
     }
     return null;
   };
 
-  const salaryChartData = results ? [
+    const salaryChartData = results ? [
     {
-      name: 'Your Salary',
+      name: "Women's median",
       value: results.female_salary,
       fill: '#e8567d'
     },
     {
-      name: 'Male Counterpart',
+      name: "Men's median",
       value: results.male_salary,
       fill: '#3b82f6'
     }
