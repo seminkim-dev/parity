@@ -65,7 +65,7 @@ function PayFair() {
     age: '',
     education: ''
   });
-  
+
   const [results, setResults] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -141,7 +141,7 @@ function PayFair() {
         timeout: 5000
       });
       console.log('Jobs response:', response.data);
-      
+
       // Handle successful response
       if (response.data && response.data.jobs && Array.isArray(response.data.jobs)) {
         setAvailableJobs(response.data.jobs);
@@ -158,10 +158,10 @@ function PayFair() {
     }
   };
 
-  const filteredJobs = jobSearch.length > 0 
+  const filteredJobs = jobSearch.length > 0
     ? (searchResults.length > 0 ? searchResults : availableJobs.filter(job =>
-        job.title.toLowerCase().includes(jobSearch.toLowerCase())
-      ))
+      job.title.toLowerCase().includes(jobSearch.toLowerCase())
+    ))
     : availableJobs;
 
   const searchJobsByName = async (query) => {
@@ -175,7 +175,7 @@ function PayFair() {
         params: { q: query },
         timeout: 3000
       });
-      
+
       if (response.data && response.data.jobs) {
         setSearchResults(response.data.jobs);
         console.log('Search results from backend:', response.data.jobs);
@@ -199,7 +199,7 @@ function PayFair() {
 
     try {
       const response = await axios.post('http://localhost:5001/api/payfair', formData);
-      
+
       if (response.data.success) {
         setResults(response.data);
         setFormCollapsed(true);
@@ -209,7 +209,7 @@ function PayFair() {
     } catch (err) {
       const apiError = err.response?.data?.error;
       if (!err.response) {
-        setError('Cannot reach the PayFair API (http://localhost:5001). Is the backend server running?');
+        setError('Cannot reach the Parity API (http://localhost:5001). Is the backend server running?');
       } else if (apiError) {
         setError(apiError);
       } else {
@@ -242,13 +242,13 @@ function PayFair() {
   };
 
   const salaryChartData = results ? [
-    { 
-      name: 'Your Salary', 
+    {
+      name: 'Your Salary',
       value: results.female_salary,
       fill: '#e8567d'
     },
-    { 
-      name: 'Male Counterpart', 
+    {
+      name: 'Male Counterpart',
       value: results.male_salary,
       fill: '#3b82f6'
     }
@@ -259,7 +259,7 @@ function PayFair() {
       <div className="payfair-header">
         <div className="title-with-icon">
           <IconBalance />
-          <h1>PayFair</h1>
+          <h1>Parity</h1>
         </div>
         <p className="tagline">Discover salary inequity in your role</p>
       </div>
@@ -297,192 +297,192 @@ function PayFair() {
             </div>
           )}
           <div className={`form-content ${formCollapsed ? 'hidden' : ''}`}>
-          <form onSubmit={handleSubmit}>
-            <div className="form-grid two-col">
-              {/* Job Title Dropdown */}
-              <div className="form-group">
-                <label>Job Title</label>
-                <div className="dropdown-wrapper">
-                  <input
-                    type="text"
-                    placeholder="Search or select job..."
-                    value={formData.job_title}
-                    onChange={(e) => {
-                      const value = e.target.value;
-                      setFormData({ ...formData, job_title: value });
-                      setJobSearch(value);
-                      setShowJobList(true);
-                      // Search for matching jobs in backend
-                      searchJobsByName(value);
-                    }}
-                    onFocus={() => setShowJobList(true)}
-                    className="dropdown-input"
-                  />
-                  {showJobList && (
-                    <div className="dropdown-list">
-                      {filteredJobs.length > 0 ? (
-                        filteredJobs.map((job) => (
+            <form onSubmit={handleSubmit}>
+              <div className="form-grid two-col">
+                {/* Job Title Dropdown */}
+                <div className="form-group">
+                  <label>Job Title</label>
+                  <div className="dropdown-wrapper">
+                    <input
+                      type="text"
+                      placeholder="Search or select job..."
+                      value={formData.job_title}
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        setFormData({ ...formData, job_title: value });
+                        setJobSearch(value);
+                        setShowJobList(true);
+                        // Search for matching jobs in backend
+                        searchJobsByName(value);
+                      }}
+                      onFocus={() => setShowJobList(true)}
+                      className="dropdown-input"
+                    />
+                    {showJobList && (
+                      <div className="dropdown-list">
+                        {filteredJobs.length > 0 ? (
+                          filteredJobs.map((job) => (
+                            <div
+                              key={job.key}
+                              className="dropdown-item"
+                              onClick={() => {
+                                setFormData({ ...formData, job_title: job.title });
+                                setJobSearch(job.title);
+                                setShowJobList(false);
+                              }}
+                            >
+                              <span className="item-title">{job.title}</span>
+                            </div>
+                          ))
+                        ) : (
+                          <div className="dropdown-item" style={{ color: '#999', cursor: 'default' }}>
+                            Loading jobs...
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Location Dropdown */}
+                <div className="form-group">
+                  <label>Location</label>
+                  <div className="dropdown-wrapper">
+                    <input
+                      type="text"
+                      placeholder="Search or select location..."
+                      value={locationSearch}
+                      onChange={(e) => {
+                        setLocationSearch(e.target.value);
+                        setShowLocationList(true);
+                      }}
+                      onFocus={() => setShowLocationList(true)}
+                      className="dropdown-input"
+                    />
+                    {showLocationList && filteredLocations.length > 0 && (
+                      <div className="dropdown-list">
+                        {filteredLocations.map((location) => (
                           <div
-                            key={job.key}
+                            key={location}
                             className="dropdown-item"
                             onClick={() => {
-                              setFormData({ ...formData, job_title: job.title });
-                              setJobSearch(job.title);
-                              setShowJobList(false);
+                              setFormData({ ...formData, location });
+                              setLocationSearch(location);
+                              setShowLocationList(false);
                             }}
                           >
-                            <span className="item-title">{job.title}</span>
+                            {location}
                           </div>
-                        ))
-                      ) : (
-                        <div className="dropdown-item" style={{ color: '#999', cursor: 'default' }}>
-                          Loading jobs...
-                        </div>
-                      )}
-                    </div>
-                  )}
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
 
-              {/* Location Dropdown */}
-              <div className="form-group">
-                <label>Location</label>
-                <div className="dropdown-wrapper">
-                  <input
-                    type="text"
-                    placeholder="Search or select location..."
-                    value={locationSearch}
-                    onChange={(e) => {
-                      setLocationSearch(e.target.value);
-                      setShowLocationList(true);
-                    }}
-                    onFocus={() => setShowLocationList(true)}
-                    className="dropdown-input"
-                  />
-                  {showLocationList && filteredLocations.length > 0 && (
-                    <div className="dropdown-list">
-                      {filteredLocations.map((location) => (
-                        <div
-                          key={location}
-                          className="dropdown-item"
-                          onClick={() => {
-                            setFormData({ ...formData, location });
-                            setLocationSearch(location);
-                            setShowLocationList(false);
-                          }}
-                        >
-                          {location}
-                        </div>
+              <div className="form-grid two-col">
+                {/* Years of Experience */}
+                <div className="form-group">
+                  <label>Years of Experience</label>
+                  <div className="input-with-controls">
+                    <input
+                      type="text"
+                      value={formData.years_experience}
+                      onChange={(e) => setFormData({ ...formData, years_experience: e.target.value })}
+                      placeholder="e.g., 5"
+                      className="form-input"
+                    />
+                    <button
+                      type="button"
+                      className="control-btn"
+                      onClick={() => {
+                        const current = parseInt(formData.years_experience) || 0;
+                        if (current > 0) setFormData({ ...formData, years_experience: String(current - 1) });
+                      }}
+                    >
+                      −
+                    </button>
+                    <button
+                      type="button"
+                      className="control-btn"
+                      onClick={() => {
+                        const current = parseInt(formData.years_experience) || 0;
+                        if (current < 50) setFormData({ ...formData, years_experience: String(current + 1) });
+                      }}
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                {/* Age */}
+                <div className="form-group">
+                  <label>Age</label>
+                  <div className="input-with-controls">
+                    <input
+                      type="text"
+                      value={formData.age}
+                      onChange={(e) => setFormData({ ...formData, age: e.target.value })}
+                      placeholder="e.g., 28 or 30-49"
+                      className="form-input"
+                    />
+                    <button
+                      type="button"
+                      className="control-btn"
+                      onClick={() => {
+                        const current = parseInt(formData.age) || 0;
+                        if (current > 16) setFormData({ ...formData, age: String(current - 1) });
+                      }}
+                    >
+                      −
+                    </button>
+                    <button
+                      type="button"
+                      className="control-btn"
+                      onClick={() => {
+                        const current = parseInt(formData.age) || 0;
+                        if (current < 100) setFormData({ ...formData, age: String(current + 1) });
+                      }}
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="form-grid two-col">
+                {/* Education Dropdown */}
+                <div className="form-group full-span">
+                  <label>Education</label>
+                  <div className="dropdown-wrapper">
+                    <select
+                      value={formData.education}
+                      onChange={(e) => setFormData({ ...formData, education: e.target.value })}
+                      className="dropdown-input"
+                    >
+                      <option value="">Select degree...</option>
+                      {educationOptions.map((option) => (
+                        <option key={option} value={option}>{option}</option>
                       ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            <div className="form-grid two-col">
-              {/* Years of Experience */}
-              <div className="form-group">
-                <label>Years of Experience</label>
-                <div className="input-with-controls">
-                  <input
-                    type="text"
-                    value={formData.years_experience}
-                    onChange={(e) => setFormData({ ...formData, years_experience: e.target.value })}
-                    placeholder="e.g., 5"
-                    className="form-input"
-                  />
-                  <button
-                    type="button"
-                    className="control-btn"
-                    onClick={() => {
-                      const current = parseInt(formData.years_experience) || 0;
-                      if (current > 0) setFormData({ ...formData, years_experience: String(current - 1) });
-                    }}
-                  >
-                    −
-                  </button>
-                  <button
-                    type="button"
-                    className="control-btn"
-                    onClick={() => {
-                      const current = parseInt(formData.years_experience) || 0;
-                      if (current < 50) setFormData({ ...formData, years_experience: String(current + 1) });
-                    }}
-                  >
-                    +
-                  </button>
+                    </select>
+                  </div>
                 </div>
               </div>
 
-              {/* Age */}
-              <div className="form-group">
-                <label>Age</label>
-                <div className="input-with-controls">
-                  <input
-                    type="text"
-                    value={formData.age}
-                    onChange={(e) => setFormData({ ...formData, age: e.target.value })}
-                    placeholder="e.g., 28 or 30-49"
-                    className="form-input"
-                  />
-                  <button
-                    type="button"
-                    className="control-btn"
-                    onClick={() => {
-                      const current = parseInt(formData.age) || 0;
-                      if (current > 16) setFormData({ ...formData, age: String(current - 1) });
-                    }}
-                  >
-                    −
-                  </button>
-                  <button
-                    type="button"
-                    className="control-btn"
-                    onClick={() => {
-                      const current = parseInt(formData.age) || 0;
-                      if (current < 100) setFormData({ ...formData, age: String(current + 1) });
-                    }}
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-            </div>
+              <button type="submit" className="analyze-btn" disabled={loading || !formData.job_title || !formData.years_experience}>
+                {loading ? 'Analyzing...' : 'Analyze Pay Gap'}
+              </button>
+            </form>
 
-            <div className="form-grid two-col">
-              {/* Education Dropdown */}
-              <div className="form-group full-span">
-                <label>Education</label>
-                <div className="dropdown-wrapper">
-                  <select
-                    value={formData.education}
-                    onChange={(e) => setFormData({ ...formData, education: e.target.value })}
-                    className="dropdown-input"
-                  >
-                    <option value="">Select degree...</option>
-                    {educationOptions.map((option) => (
-                      <option key={option} value={option}>{option}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            <button type="submit" className="analyze-btn" disabled={loading || !formData.job_title || !formData.years_experience}>
-              {loading ? 'Analyzing...' : 'Analyze Pay Gap'}
-            </button>
-          </form>
-          
-          {results && !formCollapsed && (
-            <button 
-              type="button" 
-              className="collapse-btn"
-              onClick={() => setFormCollapsed(true)}
-            >
-              Collapse Form ▲
-            </button>
-          )}
+            {results && !formCollapsed && (
+              <button
+                type="button"
+                className="collapse-btn"
+                onClick={() => setFormCollapsed(true)}
+              >
+                Collapse Form ▲
+              </button>
+            )}
           </div>
 
           {error && (
@@ -509,24 +509,26 @@ function PayFair() {
                   </>
                 )}
               </div>
-               <div className="results-source-top">
-                 <div className="source-content">
-                   <svg className="source-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                     <circle cx="12" cy="12" r="10" strokeWidth="2" />
-                     <path d="M12 6v6m0 4v0" strokeWidth="2" />
-                   </svg>
-                   <div className="source-text">
-                    <div style={{marginBottom: '12px', fontSize: '0.85em', fontStyle: 'italic'}}>
-                      <strong>Note:</strong> Real-time salary lookups powered by <a href="https://www.wolframalpha.com/" target="_blank" rel="noreferrer">Wolfram|Alpha</a>
-                    </div>
+              <div className="results-source-top">
+                <div className="source-content">
+                  <svg className="source-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="10" strokeWidth="2" />
+                    <path d="M12 6v6m0 4v0" strokeWidth="2" />
+                  </svg>
+                  <div className="source-text">
+                    {results.used_wolfram && (
+                      <div style={{ marginBottom: '12px', fontSize: '0.85em', fontStyle: 'italic' }}>
+                        <strong>Note:</strong> Salary data for this role from <a href="https://www.wolframalpha.com/" target="_blank" rel="noreferrer">Wolfram|Alpha</a>
+                      </div>
+                    )}
                     <strong>Data Sources</strong>
-                    <div style={{marginTop: '8px', fontSize: '0.9em', lineHeight: '1.6'}}>
+                    <div style={{ marginTop: '8px', fontSize: '0.9em', lineHeight: '1.6' }}>
                       <div>• <a href="https://www.bls.gov/oes/" target="_blank" rel="noreferrer">BLS Occupational Employment & Wages (2024)</a></div>
                       <div>• <a href="https://www.census.gov/programs-surveys/acs" target="_blank" rel="noreferrer">U.S. Census American Community Survey (2024)</a></div>
                     </div>
-                   </div>
-                 </div>
-               </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
             {/* Salary Comparison Chart */}
@@ -620,7 +622,7 @@ function PayFair() {
                   <div className="negotiation-label">Negotiation Target</div>
                   <div className="negotiation-value">{results.negotiation_target_formatted}</div>
                   <div className="negotiation-sublabel">
-                    Ask for a {results.negotiation_increase_percent}% increase 
+                    Ask for a {results.negotiation_increase_percent}% increase
                     ({results.negotiation_increase_formatted} more)
                   </div>
                 </div>
@@ -671,8 +673,7 @@ function PayFair() {
               {results.used_wolfram ? (
                 <p><small>✓ This analysis uses real-time market data from Wolfram|Alpha combined with U.S. government statistics for enhanced accuracy.</small></p>
               ) : (
-                <p><small>Based on U.S. Bureau of Labor Statistics & Census Bureau data. Enable real-time updates for the latest market insights.</small></p>
-              )}
+                <p><small>Based on U.S. Bureau of Labor Statistics and Census Bureau data.</small></p>)}
             </div>
           </div>
         )}
