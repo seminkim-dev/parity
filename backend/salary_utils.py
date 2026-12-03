@@ -197,3 +197,58 @@ if __name__ == '__main__':
     
     print("\n" + "=" * 60)
     print("✓ Tiered growth model working correctly!")
+
+
+
+
+# ============================================================================
+# DEMOGRAPHIC ADJUSTMENTS (age group and education)
+# ============================================================================
+# Ratios come from BLS 2024 data in data/demographic_adjustments.json.
+
+import json
+from pathlib import Path
+
+_DEMOGRAPHICS_PATH = Path(__file__).parent / 'data' / 'demographic_adjustments.json'
+with open(_DEMOGRAPHICS_PATH) as f:
+    DEMOGRAPHIC_DATA = json.load(f)
+
+MAX_GAP = 0.40  # Cap so combined adjustments stay within a realistic range
+
+
+def _gap_fraction(entry):
+    """Gap as a fraction of men's earnings, e.g. 0.173 for a 17.3% gap."""
+    return 1 - entry['women'] / entry['men']
+
+
+def get_age_multiplier(age_group):
+    """How much larger or smaller the gap is for this age group than for all ages."""
+    groups = DEMOGRAPHIC_DATA['age']['groups']
+    if age_group not in groups:
+        return 1.0
+    reference = DEMOGRAPHIC_DATA['age']['reference']
+    return _gap_fraction(groups[age_group]) / _gap_fraction(reference)
+
+
+def get_education_multiplier(education):
+    """How much larger or smaller the gap is at this education level than at bachelor's."""
+    edu = DEMOGRAPHIC_DATA['education']
+    groups = edu['groups']
+    if education not in groups:
+        return 1.0
+    reference = groups[edu['reference_key']]
+    return _gap_fraction(groups[education]) / _gap_fraction(reference)
+
+
+def apply_demographic_adjustment(gap_fraction, age_group=None, education=None):
+    """
+    Scale a role's gap by age group and education.
+
+    Returns (adjusted_gap_fraction, age_multiplier, education_multiplier).
+    Unknown or missing inputs use a multiplier of 1.0 (no change).
+    """
+    age_mult = get_age_multiplier(age_group)
+    edu_mult = get_education_multiplier(education)
+    adjusted = gap_fraction * age_mult * edu_mult
+    adjusted = min(max(adjusted, 0.0), MAX_GAP)
+    return adjusted, age_mult, edu_mult

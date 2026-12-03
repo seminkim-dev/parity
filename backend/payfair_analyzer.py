@@ -21,7 +21,8 @@ from salary_utils import (
     calculate_experience_adjustment,
     calculate_lifetime_earnings_loss,
     format_currency,
-    calculate_gap_percentage
+    calculate_gap_percentage,
+    apply_demographic_adjustment
 )
 
 
@@ -301,7 +302,8 @@ class PayFairAnalyzer:
         
         return None
     
-    def analyze_pay_gap(self, job_title, years_experience=0, location="United States"):
+    def analyze_pay_gap(self, job_title, years_experience=0, location="United States",
+                        age_group=None, education=None):
         """
         Analyze pay gap for a given job role using 4-tier data strategy:
         TIER 1: Baseline database (fastest, known jobs)
@@ -369,6 +371,13 @@ class PayFairAnalyzer:
         male_adjusted = calculate_experience_adjustment(male_base, years_experience, industry)
         female_adjusted = calculate_experience_adjustment(female_base, years_experience, industry)
         
+        # Adjust the gap for age group and education (BLS 2024 ratios)
+        role_gap = (male_adjusted - female_adjusted) / male_adjusted if male_adjusted > 0 else 0
+        adjusted_gap, age_multiplier, education_multiplier = apply_demographic_adjustment(
+            role_gap, age_group, education
+        )
+        female_adjusted = male_adjusted * (1 - adjusted_gap)
+
         # Calculate gaps
         gap_dollars = male_adjusted - female_adjusted
         gap_percent = calculate_gap_percentage(male_adjusted, female_adjusted)
@@ -465,6 +474,14 @@ class PayFairAnalyzer:
             # Data source
             'data_source': data_source,
             'used_wolfram': bool(used_wolfram),
+            'adjustments': {
+                'age_group': age_group,
+                'education': education,
+                'role_gap_percent': round(role_gap * 100, 1),
+                'age_multiplier': round(age_multiplier, 2),
+                'education_multiplier': round(education_multiplier, 2),
+                'adjusted_gap_percent': round(adjusted_gap * 100, 1)
+            },
             'wolfram_data': wolfram_data,
             
             # Additional context
